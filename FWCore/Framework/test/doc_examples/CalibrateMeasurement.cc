@@ -1,7 +1,8 @@
 #include "FWCore/Framework/interface/Event.h"
 #include "FWCore/Framework/interface/EventSetup.h"
-#include "FWCore/Framework/interface/EventSetupRecordImplementation.h"
 #include "FWCore/Framework/interface/global/EDProducer.h"
+#include "FWCore/Framework/test/doc_examples/MeasurementCalibration.h"
+#include "FWCore/Framework/test/doc_examples/MeasurementCalibrationRcd.h"
 #include "FWCore/ParameterSet/interface/ParameterSet.h"
 #include "FWCore/Utilities/interface/EDGetToken.h"
 #include "FWCore/Utilities/interface/EDPutToken.h"
@@ -12,12 +13,6 @@
 #include <type_traits>
 
 namespace edm::doc_examples {
-  struct MeasurementCalibration {
-    double scale;
-  };
-
-  class MeasurementCalibrationRcd : public eventsetup::EventSetupRecordImplementation<MeasurementCalibrationRcd> {};
-
   class CalibrateMeasurement : public global::EDProducer<> {
   public:
     explicit CalibrateMeasurement(ParameterSet const& config)
