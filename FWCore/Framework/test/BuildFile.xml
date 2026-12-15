@@ -13,6 +13,8 @@
   <use name="FWCore/Utilities"/>
 </library>
 
+<test name="TestFWCoreFrameworkDocEDDataModel" command="python3 ${LOCALTOP}/src/FWCore/Framework/test/doc_examples/check_ed_data_model.py"/>
+
 <library file="stubs/TestOutputModule.cc" name="TestOutputModule">
   <flags EDM_PLUGIN="1"/>
   <use name="DataFormats/Common"/>
