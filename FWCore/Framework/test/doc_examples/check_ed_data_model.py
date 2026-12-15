@@ -40,16 +40,24 @@ def tool_info(tool):
 def main():
     area = Path(os.environ["CMSSW_BASE"])
     examples = Path(__file__).resolve().parent
-    page = examples.parents[1] / "doc" / "ed-data-model.md"
-    sources = [examples / "MeasurementOutputs.cc", examples / "MeasurementInputs.cc"]
-    fragments = extract_fragments(page)
+    docs = examples.parents[1] / "doc"
+    pages = [docs / f"ed-{topic}.md" for topic in ("declaring-outputs", "declaring-inputs", "retrieving-products")]
+    sources = [examples / "TrackOutputs.cc", examples / "TrackInputs.cc"]
+    fragments = {}
+    for page in pages:
+        extracted = extract_fragments(page)
+        if not extracted:
+            raise ValueError(f"{page}: no C++ fragments")
+        if duplicates := fragments.keys() & extracted.keys():
+            raise ValueError(f"{page}: duplicate C++ fragments: {', '.join(sorted(duplicates))}")
+        fragments.update(extracted)
     includes = [
         name
         for source in sources
         for name in re.findall(r"^#include <([a-z][a-z0-9-]*)\.inc>$", source.read_text(), re.MULTILINE)
     ]
     if not includes or len(includes) != len(fragments) or set(includes) != fragments.keys():
-        raise ValueError(f"{page}: C++ fragments and harness includes do not match")
+        raise ValueError(f"{docs}: C++ fragments and harness includes do not match")
 
     compiler_tool = os.environ["SCRAM_ARCH"].rsplit("_", 1)[-1].rstrip("0123456789") + "-cxxcompiler"
     compiler = tool_info(compiler_tool)
@@ -70,7 +78,7 @@ def main():
             (Path(directory) / f"{name}.inc").write_text(text, encoding="utf-8")
         for source in sources:
             subprocess.run([*command, source, "-o", Path(directory) / (source.stem + ".o")], check=True)
-    print(f"Compiled {len(fragments)} fragments from {page.name}")
+    print(f"Compiled {len(fragments)} fragments from {len(pages)} ED reference pages")
 
 
 if __name__ == "__main__":

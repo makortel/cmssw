@@ -25,5 +25,7 @@ namespace edm::doc_examples {
     std::uint64_t count_ = 0;
   };
 
+  // The compile-only check never instantiates the module, so check that it implements all required callbacks.
+  // Actual plugins are instantiated by the framework, so this assertion is usually unnecessary in user code.
   static_assert(!std::is_abstract_v<ObserveMeasurement>);
 }  // namespace edm::doc_examples

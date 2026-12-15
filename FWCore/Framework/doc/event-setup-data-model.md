@@ -2,7 +2,7 @@
 
 **EventSetup (ES)** provides conditions and other setup data, such as calibration
 constants. Unlike [ED products](ed-data-model.md), ES data belong to Records,
-not to event, lumi, or run product containers.
+not to ED transition records.
 
 ## Records and validity
 
