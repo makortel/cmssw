@@ -7,6 +7,12 @@
   <use name="FWCore/Framework"/>
 </library>
 
+<library file="doc_examples/CalibrateMeasurement.cc,doc_examples/ObserveMeasurement.cc" name="FWCoreFrameworkDocExamples">
+  <use name="FWCore/Framework"/>
+  <use name="FWCore/ParameterSet"/>
+  <use name="FWCore/Utilities"/>
+</library>
+
 <library file="stubs/TestOutputModule.cc" name="TestOutputModule">
   <flags EDM_PLUGIN="1"/>
   <use name="DataFormats/Common"/>
